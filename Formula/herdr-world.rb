@@ -1,27 +1,27 @@
 class HerdrWorld < Formula
   desc "Visual IDE for AI agents with office, mindmaps and boards"
   homepage "https://herdr.world/"
-  version "0.3.7"
+  version "0.4.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.3.7/herdr-world-v0.3.7-darwin-arm64.tar.xz"
-      sha256 "fcf70d890aa5ce0f16b8ce14ac06e8d5343809c647755d21e37e8dfd1ad3bf07"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-darwin-arm64.tar.xz"
+      sha256 "0ed3e3af1810e7ae4a94c35bda6a8908e9062e96e68752b987fd18eef8a8c816"
     end
     on_intel do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.3.7/herdr-world-v0.3.7-darwin-x64.tar.xz"
-      sha256 "c875befc784dd78061ef2db235026280f6fec6488c2747a4fa2bfc39c8448f76"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-darwin-x64.tar.xz"
+      sha256 "045e018836903161703d14a9ef0847376ff44908124ba6f36decc63b695bd287"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.3.7/herdr-world-v0.3.7-linux-arm64.tar.xz"
-      sha256 "536dc0f60e3b00beda7ffb2fb9e65ddc00cf86dbdc8d16a252af8597511c9ccb"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-linux-arm64.tar.xz"
+      sha256 "4af923a457f0f1623b1e160ba0618a8d22e74a676fc2291ae14da5670af55ce6"
     end
     on_intel do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.3.7/herdr-world-v0.3.7-linux-x64.tar.xz"
-      sha256 "c5e8c0af30321bbc03a827b5c4a572b5f4b592174370f03cc1d5582a89f17773"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-linux-x64.tar.xz"
+      sha256 "1532de154a7fbad8826feabbd56c942ecc6b83da77b91eae02dba84f4bdb35a9"
     end
   end
 
@@ -472,6 +472,11 @@ class HerdrWorld < Formula
     (bin/"herdr-world").chmod 0755
   end
 
+  post_install_steps do
+    run "herdr-world", args: ["update", "--finish-install"], base: :libexec,
+      env: { "HERDR_WORLD_SKIP_HERDR" => "1", "HERDR_WORLD_SKIP_INTEGRATIONS" => "1" }
+  end
+
   def caveats
     <<~EOS
       World uses the herdr-core or Herdr you already have. When it starts and
@@ -484,7 +489,7 @@ class HerdrWorld < Formula
   end
 
   test do
-    assert_match "herdr-world 0.3.7", shell_output("#{bin}/herdr-world --version")
+    assert_match "herdr-world #{version}", shell_output("#{bin}/herdr-world --version")
     assert_match "Herdr", shell_output("#{bin}/herdr-world herdr status")
   end
 end
