@@ -1,27 +1,27 @@
 class HerdrWorld < Formula
   desc "Visual IDE for AI agents with office, mindmaps and boards"
   homepage "https://herdr.world/"
-  version "0.4.0"
+  version "0.4.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-darwin-arm64.tar.xz"
-      sha256 "0ed3e3af1810e7ae4a94c35bda6a8908e9062e96e68752b987fd18eef8a8c816"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-darwin-arm64.tar.xz"
+      sha256 "b0ccb7afde6a376a4470c8e0946131a70b6fbdb3c328bac08318206747c10aaa"
     end
     on_intel do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-darwin-x64.tar.xz"
-      sha256 "045e018836903161703d14a9ef0847376ff44908124ba6f36decc63b695bd287"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-darwin-x64.tar.xz"
+      sha256 "23e32f1bf97f677572165367609de257374f60bce6fcde94b444d5109f9d4c17"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-linux-arm64.tar.xz"
-      sha256 "4af923a457f0f1623b1e160ba0618a8d22e74a676fc2291ae14da5670af55ce6"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-linux-arm64.tar.xz"
+      sha256 "9c99d8b63eac61d1049efee4630aa135753774621cf400d0a5a24d8f8e0b5450"
     end
     on_intel do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.0/herdr-world-v0.4.0-linux-x64.tar.xz"
-      sha256 "1532de154a7fbad8826feabbd56c942ecc6b83da77b91eae02dba84f4bdb35a9"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-linux-x64.tar.xz"
+      sha256 "30cd62242200067017611c4faaf0271298334ba2fc09b9b35b4a86ed9c690168"
     end
   end
 
@@ -473,12 +473,21 @@ class HerdrWorld < Formula
   end
 
   post_install_steps do
+    # Homebrew filters unprefixed environment variables before formula evaluation.
     run "herdr-world", args: ["update", "--finish-install"], base: :libexec,
-      env: { "HERDR_WORLD_SKIP_HERDR" => "1", "HERDR_WORLD_SKIP_INTEGRATIONS" => "1" }
+      env: { "HERDR_WORLD_SKIP_HERDR" => "1", "HERDR_WORLD_SKIP_INTEGRATIONS" => "1",
+             "HERDR_WORLD_NO_SERVICE" => ENV.fetch("HOMEBREW_HERDR_WORLD_NO_SERVICE", "0") }
   end
 
   def caveats
     <<~EOS
+      To start World now and at login, run:
+        herdr-world service install
+      Use World's own service, not brew services. Existing running services
+      from this installation restart automatically on brew upgrade.
+      To upgrade without restarting World, run:
+        HOMEBREW_HERDR_WORLD_NO_SERVICE=1 brew upgrade herdr-world
+
       World uses the herdr-core or Herdr you already have. When it starts and
       neither is installed, it installs herdr-core from its official release
       into ~/.local/bin, outside Homebrew, and starts it now and at each login.
