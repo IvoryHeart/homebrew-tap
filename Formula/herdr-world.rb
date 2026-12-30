@@ -1,27 +1,27 @@
 class HerdrWorld < Formula
   desc "Visual IDE for AI agents with office, mindmaps and boards"
   homepage "https://herdr.world/"
-  version "0.4.1"
+  version "0.4.2"
 
   on_macos do
     on_arm do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-darwin-arm64.tar.xz"
-      sha256 "b0ccb7afde6a376a4470c8e0946131a70b6fbdb3c328bac08318206747c10aaa"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.2/herdr-world-v0.4.2-darwin-arm64.tar.xz"
+      sha256 "48eb3d989ddde9d895d553b305fa2a6d8f790db66af5c4f4cdf286a916c8e387"
     end
     on_intel do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-darwin-x64.tar.xz"
-      sha256 "23e32f1bf97f677572165367609de257374f60bce6fcde94b444d5109f9d4c17"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.2/herdr-world-v0.4.2-darwin-x64.tar.xz"
+      sha256 "0f4fc3337a2e8974e7d06a957891bf2ae75e35eeba97014d35b42f4e5248ec45"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-linux-arm64.tar.xz"
-      sha256 "9c99d8b63eac61d1049efee4630aa135753774621cf400d0a5a24d8f8e0b5450"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.2/herdr-world-v0.4.2-linux-arm64.tar.xz"
+      sha256 "ce915843b54e97a9df85adfb234fcce12031476a96421ea91ee8e9d9c9e0db84"
     end
     on_intel do
-      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.1/herdr-world-v0.4.1-linux-x64.tar.xz"
-      sha256 "30cd62242200067017611c4faaf0271298334ba2fc09b9b35b4a86ed9c690168"
+      url "https://github.com/IvoryHeart/herdr-world/releases/download/v0.4.2/herdr-world-v0.4.2-linux-x64.tar.xz"
+      sha256 "d8c0880fa67bf043f047c3cd10d6ac999f72474af803343815a7fcb352361770"
     end
   end
 
